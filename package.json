@@ -1,8 +1,8 @@
 {
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
-    "description": "An unofficial VS Code extension for 42 students: the 42 header and a dark theme that keeps keywords blue.",
-    "version": "0.2.0",
+    "description": "An unofficial VS Code extension for 42 students: the 42 header, a function line counter and a dark theme that keeps keywords blue.",
+    "version": "0.3.0",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
@@ -62,6 +62,60 @@
                     "default": "",
                     "scope": "resource",
                     "markdownDescription": "Your 42 email, used in the header. When empty, `42header.email` is used, then `<login>@student.42.fr`."
+                },
+                "42-toolkit.lineCounter.enabled": {
+                    "type": "boolean",
+                    "scope": "resource",
+                    "default": true,
+                    "description": "Show the number of lines of each C function.",
+                    "order": 1
+                },
+                "42-toolkit.lineCounter.style": {
+                    "type": "string",
+                    "scope": "resource",
+                    "default": "number",
+                    "enum": [
+                        "number",
+                        "bar",
+                        "text"
+                    ],
+                    "enumItemLabels": [
+                        "Number",
+                        "Progress bar",
+                        "Text"
+                    ],
+                    "markdownEnumDescriptions": [
+                        "`16/25`",
+                        "`▰▰▰▰▰▰▱▱▱▱ 16/25`",
+                        "`16/25 lines`"
+                    ],
+                    "description": "How the number of lines is written.",
+                    "order": 2
+                },
+                "42-toolkit.lineCounter.position": {
+                    "type": "string",
+                    "scope": "resource",
+                    "default": "openingBrace",
+                    "enum": [
+                        "openingBrace",
+                        "closingBrace",
+                        "above",
+                        "below"
+                    ],
+                    "enumItemLabels": [
+                        "Opening brace",
+                        "Closing brace",
+                        "Above the function",
+                        "Below the function"
+                    ],
+                    "markdownEnumDescriptions": [
+                        "Next to the `{`",
+                        "Next to the `}`",
+                        "On its own line above the function, in gray",
+                        "On its own line below the function, in gray"
+                    ],
+                    "markdownDescription": "Where the number of lines is shown. Next to a brace, it turns yellow above 20 lines and red above 25.",
+                    "order": 3
                 }
             }
         },

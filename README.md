@@ -1,7 +1,8 @@
 # 42 Toolkit
 
-One VS Code extension for the tools 42 students use every day. It has the **42 header**
-and a theme, **42 Dark Blue**; the line counter and the linters are [planned](#roadmap).
+One VS Code extension for the tools 42 students use every day. It has the **42 header**,
+a **line counter** for C functions and a theme, **42 Dark Blue**; the linters are
+[planned](#roadmap).
 
 ![42 Dark Blue on a C file: blue keywords, purple functions, orange parameters](assets/42-dark-blue.png)
 
@@ -41,6 +42,28 @@ If they are empty, the settings of the
 In Python files the header is 79 columns wide, so flake8 accepts it. If the 42 Header
 extension is also installed, it keeps handling updates on save: uninstall it to use this one.
 
+## Line Counter
+
+Each function in `.c` and `.h` files shows its number of lines against the limit of 25,
+counted as norminette does. Choose how it looks and where it goes; every combination works:
+
+| `42-toolkit.lineCounter.style` | What you see |
+| --- | --- |
+| `number` (default) | `16/25` |
+| `bar` | `▰▰▰▰▰▰▱▱▱▱ 16/25` |
+| `text` | `16/25 lines` |
+
+| `42-toolkit.lineCounter.position` | Where |
+| --- | --- |
+| `openingBrace` (default) | Next to the `{` |
+| `closingBrace` | Next to the `}` |
+| `above` | On its own line above the function |
+| `below` | On its own line below the function |
+
+Next to a brace, the count is gray up to 20 lines, yellow up to 25 and red after that. VS Code
+draws lines of their own in gray only, so above 25 they show a warning icon instead. To hide
+the counter, set `42-toolkit.lineCounter.enabled` to `false`.
+
 ## 42 Dark Blue
 
 VS Code 1.149 turned the keywords of its Dark 2026 theme blue, and 1.150 turned them red
@@ -72,7 +95,7 @@ Checked items are available; the others are planned, in no fixed order:
 
 - [x] **Theme:** 42 Dark Blue
 - [x] **42 header:** insert the header and keep it up to date
-- [ ] **Line counter:** show how many lines each C function has
+- [x] **Line counter:** show how many lines each C function has
 - [ ] **Norminette:** show norm errors in the editor
 - [ ] **flake8 and mypy:** show their errors for the Python projects
 - [ ] **More themes**

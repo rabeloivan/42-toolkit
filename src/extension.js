@@ -1,6 +1,7 @@
 const path = require("path");
 const vscode = require("vscode");
 const { renderHeader, updateHeader, supportsLanguage } = require("./header");
+const { registerLineCounter } = require("./lineCounterView");
 
 const HEADER_LINES = 11;
 
@@ -70,6 +71,7 @@ function activate(context) {
         vscode.commands.registerCommand("42-toolkit.insertHeader", insertHeader),
         vscode.workspace.onWillSaveTextDocument(updateOnSave)
     );
+    registerLineCounter(context);
 }
 
 module.exports = { activate };
