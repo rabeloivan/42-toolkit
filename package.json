@@ -1,8 +1,8 @@
 {
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
-    "description": "Tools for 42 students in one place. Currently includes the 42 Dark Blue theme.",
-    "version": "0.1.2",
+    "description": "An unofficial VS Code extension for 42 students, with a dark theme that keeps keywords blue.",
+    "version": "0.1.3",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
@@ -24,8 +24,5 @@
                 "path": "./themes/42-dark-blue-color-theme.json"
             }
         ]
-    },
-    "devDependencies": {
-        "jsonc-parser": "^3.3.1"
     }
 }
