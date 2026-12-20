@@ -1,0 +1,31 @@
+{
+    "name": "42-toolkit",
+    "displayName": "42 Toolkit",
+    "description": "Tools for 42 students in one place. Currently includes the 42 Dark Blue theme.",
+    "version": "0.1.2",
+    "publisher": "ivanrabelo",
+    "license": "MIT",
+    "icon": "images/icon.png",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/rabeloivan/42-toolkit.git"
+    },
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Themes"
+    ],
+    "contributes": {
+        "themes": [
+            {
+                "label": "42 Dark Blue",
+                "uiTheme": "vs-dark",
+                "path": "./themes/42-dark-blue-color-theme.json"
+            }
+        ]
+    },
+    "devDependencies": {
+        "jsonc-parser": "^3.3.1"
+    }
+}
