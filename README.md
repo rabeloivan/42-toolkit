@@ -1,59 +1,30 @@
 # 42 Toolkit
 
-A VS Code extension for 42 students. It currently includes one theme, **42 Dark Blue**:
-near-black backgrounds, blue keywords, purple functions and orange parameters.
-
-The theme is a standalone copy of **Dark 2026** as shipped in VS Code 1.149, the only
-stable release line where its keywords were blue. VS Code updates do not change it.
-
-Made by a 42 student, for 42 students.
-
-> 42 Toolkit is an unofficial extension, not affiliated with 42 or Microsoft.
+One VS Code extension for the tools 42 students use every day. It starts with a theme,
+**42 Dark Blue**; the header, the line counter and the linters are [planned](#roadmap).
 
 ![42 Dark Blue on a C file: blue keywords, purple functions, orange parameters](assets/42-dark-blue.png)
 
-## Table of Contents
-
-1. [Why](#why)
-2. [Install](#install)
-3. [Usage](#usage)
-4. [What's Included](#whats-included)
-5. [FAQ](#faq)
-6. [Update and Uninstall](#update-and-uninstall)
-7. [Acknowledgments](#acknowledgments)
-
-## Why
-
-VS Code 1.149 turned the keywords of Dark 2026 blue, and 1.150 turned them red again.
-If you liked the blue version, there was no setting to keep it. 42 Dark Blue does.
+> Unofficial, not affiliated with 42 or Microsoft. Made by a 42 student, for 42 students.
 
 ## Install
 
-You need VS Code 1.90 or newer, its `code` command in your terminal, and Node.js to
-build the package.
+1. Download the `.vsix` file from the
+   [latest release](https://github.com/rabeloivan/42-toolkit/releases/latest).
+2. In VS Code, open the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` on Linux)
+   and run **Extensions: Install from VSIX...**.
+3. Run **Preferences: Color Theme** and choose **42 Dark Blue**.
 
-```bash
-git clone https://github.com/rabeloivan/42-toolkit.git ~/42-toolkit
-cd ~/42-toolkit
-npx @vscode/vsce package
-code --install-extension 42-toolkit-0.1.3.vsix
-```
+To update, install the `.vsix` file of the newer release the same way. It needs VS Code
+1.90 or newer.
 
-## Usage
+## 42 Dark Blue
 
-1. Open the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` on Linux).
-2. Run **Preferences: Color Theme**.
-3. Choose **42 Dark Blue**.
+VS Code 1.149 turned the keywords of its Dark 2026 theme blue, and 1.150 turned them red
+again. 42 Dark Blue is a standalone copy of the blue version, so VS Code updates do not
+change its colors.
 
-## What's Included
-
-| Feature | Good to know |
-| --- | --- |
-| 42 Dark Blue | Dark theme for every language VS Code highlights |
-
-The main colors of 42 Dark Blue in C and C++:
-
-| Element | Color |
+| Element in C and C++ | Color |
 | --- | --- |
 | Keywords, built-in types, preprocessor directives | `#569CD6` |
 | Functions | `#D2A8FF` |
@@ -64,52 +35,40 @@ The main colors of 42 Dark Blue in C and C++:
 | Comments | `#8B949E` |
 | Editor background | `#121314` |
 
-## FAQ
+**Colors differ between `.c` and `.h` files?** VS Code opens `.h` files as C++, which
+highlights more elements. Add `"files.associations": { "*.h": "c" }` to your settings to
+treat them as C.
 
-<details>
-<summary><b>My <code>.c</code> and <code>.h</code> files do not have the same colors.</b></summary>
+**Colors differ from the screenshot?** A language extension, such as Microsoft's C/C++, can
+recolor code on top of the theme. Set `"editor.semanticHighlighting.enabled": false` to use
+only the theme's syntax rules.
 
-VS Code opens `.h` files as C++ by default, and its C++ highlighter recognizes more
-elements than the C one. To treat them as C, add
-`"files.associations": { "*.h": "c" }` to your settings.
+## Roadmap
 
-</details>
+Checked items are available; the others are planned, in no fixed order:
 
-<details>
-<summary><b>Some colors differ from the screenshot.</b></summary>
+- [x] **Theme:** 42 Dark Blue
+- [ ] **42 header:** insert the header and keep it up to date
+- [ ] **Line counter:** show how many lines each C function has
+- [ ] **Norminette:** show norm errors in the editor
+- [ ] **flake8 and mypy:** show their errors for the Python projects
+- [ ] **More themes**
 
-A language extension, such as Microsoft's C/C++, can recolor code on top of the theme.
-To use only the theme's syntax rules, set `"editor.semanticHighlighting.enabled": false`.
+Missing something you use at 42?
+[Open an issue](https://github.com/rabeloivan/42-toolkit/issues/new).
 
-</details>
+## Build From Source
 
-<details>
-<summary><b>Will a VS Code update change the theme?</b></summary>
-
-No color the theme defines will change. Interface elements added by future versions of
-VS Code use VS Code's own default colors.
-
-</details>
-
-## Update and Uninstall
-
-Update:
+With Node.js installed:
 
 ```bash
-cd ~/42-toolkit && git pull && npx @vscode/vsce package
+git clone https://github.com/rabeloivan/42-toolkit.git
+cd 42-toolkit
+npx @vscode/vsce package
 ```
-
-Then install the new `.vsix` file as above.
-
-Uninstall: run `code --uninstall-extension ivanrabelo.42-toolkit` and delete `~/42-toolkit`.
-
-## Acknowledgments
-
-The theme files come from [Visual Studio Code](https://github.com/microsoft/vscode) by
-Microsoft, MIT license, at commit
-[`fd90a6d`](https://github.com/microsoft/vscode/tree/fd90a6deb021003d28f232fd2199a70348aa3d28/extensions/theme-defaults/themes)
-(version 1.149.0). Only the theme's name was changed.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The theme files come from
+[Visual Studio Code 1.149.0](https://github.com/microsoft/vscode/tree/fd90a6deb021003d28f232fd2199a70348aa3d28/extensions/theme-defaults/themes)
+by Microsoft, also MIT; only the theme's name was changed.
