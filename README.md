@@ -11,14 +11,21 @@ One VS Code extension for the tools 42 students use every day:
 
 ## Install
 
-1. Download the `.vsix` file from the
-   [latest release](https://github.com/rabeloivan/42-toolkit/releases/latest).
-2. In VS Code, open the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` on Linux),
-   run **Extensions: Install from VSIX...** and choose the file.
+1. In VS Code, open the Extensions view (`Cmd+Shift+X` on macOS, `Ctrl+Shift+X` on Linux).
+2. Search for **42 Toolkit** and click **Install**. Updates are automatic.
 3. Set your login and email for the [header](#42-header).
 
-To update, do the same with the newer file. It needs VS Code 1.90 or newer. To change any
-setting below, open the VS Code settings and search for `42 Toolkit`.
+It needs VS Code 1.90 or newer. To change any setting below, open the VS Code settings and search
+for `42 Toolkit`.
+
+<details>
+<summary><b>Can I install it without the Marketplace?</b></summary>
+
+Yes. Download the `.vsix` file from the
+[latest release](https://github.com/rabeloivan/42-toolkit/releases/latest), open the Command Palette
+and run **Extensions: Install from VSIX...**.
+
+</details>
 
 ## Norminette, flake8 and mypy
 
@@ -140,6 +147,12 @@ Yes, in `workbench.colorCustomizations`: `toolkit42.norminette.errorLine` and `.
 three tools, and `toolkit42.lineCounter.ok`, `.near` and `.over`.
 
 </details>
+
+## Roadmap
+
+- **Setup check:** see what is missing to work in C and Python, from the compiler to the linters and
+  the VS Code extensions, and how to install it.
+- **More themes.**
 
 ## Help
 

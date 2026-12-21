@@ -2,13 +2,21 @@
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
     "description": "An unofficial VS Code extension for 42 students: the 42 header, norminette, flake8 and mypy errors as you type, a function line counter and a dark theme that keeps keywords blue.",
-    "version": "0.7.0",
+    "version": "0.7.1",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
+    "galleryBanner": {
+        "color": "#121314",
+        "theme": "dark"
+    },
     "repository": {
         "type": "git",
         "url": "https://github.com/rabeloivan/42-toolkit.git"
+    },
+    "homepage": "https://github.com/rabeloivan/42-toolkit#readme",
+    "bugs": {
+        "url": "https://github.com/rabeloivan/42-toolkit/issues"
     },
     "engines": {
         "vscode": "^1.90.0"
@@ -17,6 +25,18 @@
         "Themes",
         "Linters",
         "Other"
+    ],
+    "keywords": [
+        "42",
+        "42 school",
+        "42 header",
+        "norminette",
+        "norm",
+        "flake8",
+        "mypy",
+        "line counter",
+        "c",
+        "python"
     ],
     "main": "./src/extension.js",
     "activationEvents": [
