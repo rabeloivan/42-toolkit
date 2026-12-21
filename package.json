@@ -2,7 +2,7 @@
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
     "description": "An unofficial VS Code extension for 42 students: the 42 header, a function line counter and a dark theme that keeps keywords blue.",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
@@ -98,23 +98,17 @@
                     "default": "openingBrace",
                     "enum": [
                         "openingBrace",
-                        "closingBrace",
-                        "above",
-                        "below"
+                        "closingBrace"
                     ],
                     "enumItemLabels": [
                         "Opening brace",
-                        "Closing brace",
-                        "Above the function",
-                        "Below the function"
+                        "Closing brace"
                     ],
                     "markdownEnumDescriptions": [
                         "Next to the `{`",
-                        "Next to the `}`",
-                        "On its own line above the function, in gray",
-                        "On its own line below the function, in gray"
+                        "Next to the `}`"
                     ],
-                    "markdownDescription": "Where the number of lines is shown. Next to a brace, it turns yellow above 20 lines and red above 25.",
+                    "markdownDescription": "Where the number of lines is shown. It turns yellow above 20 lines and red above 25.",
                     "order": 3
                 }
             }

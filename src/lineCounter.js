@@ -6,7 +6,7 @@ const BAR_CELLS = 10;
 
 /**
  * Return each function of a C file, with 0-based lines:
- * { startLine, openLine, closeLine, count }, where count is the lines between the braces.
+ * { openLine, closeLine, count }, where count is the lines between the braces.
  */
 function findFunctions(text) {
     const functions = [];
@@ -14,7 +14,6 @@ function findFunctions(text) {
     let depth = 0;
     let line = 0;
     let previous = ""; // last code character seen outside any brace
-    let startLine = -1; // where the current top-level declaration starts
     let current = null;
     let lineHasCode = false;
 
@@ -48,7 +47,6 @@ function findFunctions(text) {
             i = skipTo(i, i + directive.length);
         } else {
             lineHasCode = true;
-            if (depth === 0 && startLine < 0) startLine = line;
 
             if (char === '"' || char === "'") {
                 let end = i + 1;
@@ -59,7 +57,7 @@ function findFunctions(text) {
             }
 
             if (char === "{") {
-                if (depth === 0 && previous === ")") current = { startLine, openLine: line };
+                if (depth === 0 && previous === ")") current = { openLine: line };
                 depth++;
             } else if (char === "}") {
                 depth = Math.max(0, depth - 1);
@@ -67,14 +65,12 @@ function findFunctions(text) {
                     if (current) {
                         const count = Math.max(0, line - current.openLine - 1);
                         functions.push({ ...current, closeLine: line, count });
-                        startLine = -1;
                     }
                     current = null;
                     previous = char;
                 }
             } else if (depth === 0) {
                 previous = char;
-                if (char === ";") startLine = -1;
             }
             i++;
         }

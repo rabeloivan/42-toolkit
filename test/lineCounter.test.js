@@ -7,7 +7,7 @@ const counts = (text) => findFunctions(text).map((found) => found.count);
 
 test("counts the lines between the braces", () => {
     assert.deepEqual(findFunctions(`int\tft_one(void)\n{\n${body(16)}\n}\n`), [
-        { startLine: 0, openLine: 1, closeLine: 18, count: 16 }
+        { openLine: 1, closeLine: 18, count: 16 }
     ]);
 });
 
@@ -17,11 +17,11 @@ test("handles empty bodies, CRLF and a missing final newline", () => {
     assert.deepEqual(counts("void\tf(void) { x++; }"), [0]);
 });
 
-test("finds every function and where its signature starts", () => {
+test("finds every function and its braces", () => {
     const text = "#include <a.h>\n\n// note\nstatic int\tf(int a,\n\t\t\tint b)\n{\n\tg();\n}\n\nvoid\tg(void)\n{\n\tif (a)\n\t{\n\t\tb();\n\t}\n}\n";
     assert.deepEqual(findFunctions(text), [
-        { startLine: 3, openLine: 5, closeLine: 7, count: 1 },
-        { startLine: 9, openLine: 10, closeLine: 15, count: 4 }
+        { openLine: 5, closeLine: 7, count: 1 },
+        { openLine: 10, closeLine: 15, count: 4 }
     ]);
 });
 

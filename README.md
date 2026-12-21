@@ -57,12 +57,9 @@ counted as norminette does. Choose how it looks and where it goes; every combina
 | --- | --- |
 | `openingBrace` (default) | Next to the `{` |
 | `closingBrace` | Next to the `}` |
-| `above` | On its own line above the function |
-| `below` | On its own line below the function |
 
-Next to a brace, the count is gray up to 20 lines, yellow up to 25 and red after that. VS Code
-draws lines of their own in gray only, so above 25 they show a warning icon instead. To hide
-the counter, set `42-toolkit.lineCounter.enabled` to `false`.
+The count is gray up to 20 lines, yellow up to 25 and red after that. To hide the counter, set
+`42-toolkit.lineCounter.enabled` to `false`.
 
 ## 42 Dark Blue
 
