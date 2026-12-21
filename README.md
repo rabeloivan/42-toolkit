@@ -5,7 +5,7 @@ One VS Code extension for the tools 42 students use every day:
 - **[Norminette, flake8 and mypy](#norminette-flake8-and-mypy):** errors in your code as you type.
 - **[Line counter](#line-counter):** how many lines each C function has.
 - **[42 header](#42-header):** inserted with a shortcut and updated on save.
-- **[42 Dark Blue](#42-dark-blue):** a dark theme that keeps keywords blue.
+- **[Themes](#themes):** 42 Dark Blue, which keeps keywords blue, and Gruvbox, dark and light.
 
 > Unofficial, not affiliated with 42 or Microsoft. Made by a 42 student, for 42 students.
 
@@ -120,10 +120,16 @@ it handles the updates on save.
 
 In Python files the header has 79 columns instead of 80, so flake8 accepts it.
 
-## 42 Dark Blue
+## Themes
 
-Run **Preferences: Color Theme** and choose **42 Dark Blue**. It is a copy of the Dark 2026 theme of
-VS Code 1.149, with blue keywords; later versions turned them red.
+Run **Preferences: Color Theme** and choose one:
+
+| Theme | What it is |
+| --- | --- |
+| **42 Dark Blue** | The Dark 2026 theme of VS Code 1.149, with blue keywords; later versions turned them red |
+| **Gruvbox Dark**, **Gruvbox Light** | The warm, retro colors of [Gruvbox](https://github.com/morhetz/gruvbox), with medium contrast |
+
+The line counter and the lines with errors follow the colors of each one.
 
 <details>
 <summary><b>The colors differ between <code>.c</code> and <code>.h</code> files.</b></summary>
@@ -161,8 +167,10 @@ Found a bug, or missing something you use at 42?
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The theme files come from
+MIT, see [LICENSE](LICENSE). The files of 42 Dark Blue come from
 [Visual Studio Code 1.149.0](https://github.com/microsoft/vscode/tree/fd90a6deb021003d28f232fd2199a70348aa3d28/extensions/theme-defaults/themes)
-by Microsoft, also MIT; only the theme's name was changed. The header follows 42's own
+by Microsoft, also MIT; only the theme's name was changed. The Gruvbox themes come from the
+[VS Code version](https://github.com/jdinhify/vscode-theme-gruvbox) 1.29.2 by JD, also MIT, with a
+shorter name, clearer inline messages and the colors of this extension; the palette is by Pavel Pertsev (morhetz). The header follows 42's own
 [vim plugin](https://github.com/42paris/42header), and its shortcut and languages follow
 [42 Header](https://github.com/kube/vscode-42header) by kube.

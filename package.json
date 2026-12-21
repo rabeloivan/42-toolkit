@@ -2,7 +2,7 @@
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
     "description": "An unofficial VS Code extension for 42 students: the 42 header, norminette, flake8 and mypy errors as you type, a function line counter and a dark theme that keeps keywords blue.",
-    "version": "0.7.1",
+    "version": "0.8.0",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
@@ -36,7 +36,8 @@
         "mypy",
         "line counter",
         "c",
-        "python"
+        "python",
+        "gruvbox"
     ],
     "main": "./src/extension.js",
     "activationEvents": [
@@ -390,6 +391,16 @@
                 "label": "42 Dark Blue",
                 "uiTheme": "vs-dark",
                 "path": "./themes/42-dark-blue-color-theme.json"
+            },
+            {
+                "label": "Gruvbox Dark",
+                "uiTheme": "vs-dark",
+                "path": "./themes/gruvbox-dark-color-theme.json"
+            },
+            {
+                "label": "Gruvbox Light",
+                "uiTheme": "vs",
+                "path": "./themes/gruvbox-light-color-theme.json"
             }
         ]
     }
