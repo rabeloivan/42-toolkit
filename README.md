@@ -1,8 +1,8 @@
 # 42 Toolkit
 
 One VS Code extension for the tools 42 students use every day. It has the **42 header**,
-a **line counter** for C functions and a theme, **42 Dark Blue**; the linters are
-[planned](#roadmap).
+**norminette** errors as you type, a **line counter** for C functions and a theme,
+**42 Dark Blue**; more linters are [planned](#roadmap).
 
 > Unofficial, not affiliated with 42 or Microsoft. Made by a 42 student, for 42 students.
 
@@ -39,6 +39,47 @@ If they are empty, the settings of the
 
 In Python files the header is 79 columns wide, so flake8 accepts it. If the 42 Header
 extension is also installed, it keeps handling updates on save: uninstall it to use this one.
+
+## Norminette
+
+Lines of `.c` and `.h` files with norm errors turn red half a second after you stop typing,
+even before you save. Hover the code of a line to read its errors, or turn on
+`inlineMessages` to have them written next to every line. Blue lines have only a notice,
+which does not fail the norm. While the code is incomplete, such as with a parenthesis still
+open, the last errors stay.
+
+The extension uses the norminette you have. It looks for it in this order:
+
+1. The `.venv` or `venv` of the file's folder, then of the folders above it.
+2. The `norminette` command in your `PATH`.
+3. `uvx norminette`, if you have [uv](https://docs.astral.sh/uv/). The first time, uv downloads it.
+
+If there is none, [install norminette](https://github.com/42school/norminette). It must support
+`--format json`; if yours is older, update it.
+
+| Setting | What it does |
+| --- | --- |
+| `42-toolkit.norminette.enabled` | Set to `false` to hide the errors |
+| `42-toolkit.norminette.run` | `onType` (default) or `onSave` |
+| `42-toolkit.norminette.display` | `line` (default), or `underline` to underline the exact place and list the errors in the **Problems** panel |
+| `42-toolkit.norminette.inlineMessages` | Set to `true` to write the messages next to every line with an error; by default they show only on hover |
+| `42-toolkit.norminette.path` | Use only the norminette at this path |
+
+You only need `path` if norminette is somewhere else, such as an environment with another name,
+or to always use the same one. Set it to the program, not to the folder of the environment:
+
+```json
+{
+  "42-toolkit.norminette.path": "~/42/env/bin/norminette"
+}
+```
+
+Only that norminette is then used; if it does not exist, a warning is shown.
+
+To change the colors, set `toolkit42.norminette.errorLine` and `.noticeLine` in
+`workbench.colorCustomizations`.
+
+If another norminette extension is installed, disable one of them, or each error appears twice.
 
 ## Line Counter
 
@@ -93,7 +134,7 @@ Checked items are available; the others are planned, in no fixed order:
 - [x] **Theme:** 42 Dark Blue
 - [x] **42 header:** insert the header and keep it up to date
 - [x] **Line counter:** show how many lines each C function has
-- [ ] **Norminette:** show norm errors in the editor
+- [x] **Norminette:** show norm errors in the editor
 - [ ] **flake8 and mypy:** show their errors for the Python projects
 - [ ] **More themes**
 

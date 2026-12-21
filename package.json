@@ -1,8 +1,8 @@
 {
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
-    "description": "An unofficial VS Code extension for 42 students: the 42 header, a function line counter and a dark theme that keeps keywords blue.",
-    "version": "0.5.0",
+    "description": "An unofficial VS Code extension for 42 students: the 42 header, norminette errors as you type, a function line counter and a dark theme that keeps keywords blue.",
+    "version": "0.6.0",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
@@ -110,6 +110,65 @@
                     ],
                     "markdownDescription": "Where the number of lines is shown. It turns yellow above 20 lines and red above 25.",
                     "order": 3
+                },
+                "42-toolkit.norminette.enabled": {
+                    "type": "boolean",
+                    "scope": "resource",
+                    "default": true,
+                    "description": "Show the errors of norminette in C files.",
+                    "order": 1
+                },
+                "42-toolkit.norminette.run": {
+                    "type": "string",
+                    "scope": "resource",
+                    "default": "onType",
+                    "enum": [
+                        "onType",
+                        "onSave"
+                    ],
+                    "enumItemLabels": [
+                        "While typing",
+                        "On save"
+                    ],
+                    "enumDescriptions": [
+                        "Half a second after you stop typing",
+                        "Only when the file is opened or saved"
+                    ],
+                    "description": "When the code is checked.",
+                    "order": 2
+                },
+                "42-toolkit.norminette.display": {
+                    "type": "string",
+                    "scope": "resource",
+                    "default": "line",
+                    "enum": [
+                        "line",
+                        "underline"
+                    ],
+                    "enumItemLabels": [
+                        "Highlight the line",
+                        "Underline"
+                    ],
+                    "enumDescriptions": [
+                        "Red background on the whole line",
+                        "Underline the exact place and list the errors in the Problems panel"
+                    ],
+                    "description": "How the errors are shown.",
+                    "order": 3
+                },
+                "42-toolkit.norminette.inlineMessages": {
+                    "type": "boolean",
+                    "scope": "resource",
+                    "default": false,
+                    "description": "Write the messages next to every line with an error. When off, they show only on hover.",
+                    "order": 4
+                },
+                "42-toolkit.norminette.path": {
+                    "type": "string",
+                    "scope": "machine-overridable",
+                    "default": "",
+                    "markdownDescription": "Path of the `norminette` to use. When empty, it is looked for in the `.venv` or `venv` of the file's folder and the folders above it, then in the `PATH`, then through `uvx`.",
+                    "order": 5
                 }
             }
         },
@@ -142,6 +201,26 @@
                     "light": "editorError.foreground",
                     "highContrast": "editorError.foreground",
                     "highContrastLight": "editorError.foreground"
+                }
+            },
+            {
+                "id": "toolkit42.norminette.errorLine",
+                "description": "Background of a line with a norminette error.",
+                "defaults": {
+                    "dark": "#FF7B7233",
+                    "light": "#FF7B7240",
+                    "highContrast": "#FF7B724D",
+                    "highContrastLight": "#FF7B724D"
+                }
+            },
+            {
+                "id": "toolkit42.norminette.noticeLine",
+                "description": "Background of a line with a norminette notice only.",
+                "defaults": {
+                    "dark": "#569CD633",
+                    "light": "#569CD640",
+                    "highContrast": "#569CD64D",
+                    "highContrastLight": "#569CD64D"
                 }
             }
         ],
