@@ -1,8 +1,8 @@
 {
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
-    "description": "An unofficial VS Code extension for 42 students: the 42 header, norminette errors as you type, a function line counter and a dark theme that keeps keywords blue.",
-    "version": "0.6.0",
+    "description": "An unofficial VS Code extension for 42 students: the 42 header, norminette, flake8 and mypy errors as you type, a function line counter and a dark theme that keeps keywords blue.",
+    "version": "0.7.0",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
@@ -15,6 +15,7 @@
     },
     "categories": [
         "Themes",
+        "Linters",
         "Other"
     ],
     "main": "./src/extension.js",
@@ -159,7 +160,7 @@
                 "42-toolkit.norminette.inlineMessages": {
                     "type": "boolean",
                     "scope": "resource",
-                    "default": false,
+                    "default": true,
                     "description": "Write the messages next to every line with an error. When off, they show only on hover.",
                     "order": 4
                 },
@@ -169,6 +170,146 @@
                     "default": "",
                     "markdownDescription": "Path of the `norminette` to use. When empty, it is looked for in the `.venv` or `venv` of the file's folder and the folders above it, then in the `PATH`, then through `uvx`.",
                     "order": 5
+                },
+                "42-toolkit.flake8.enabled": {
+                    "type": "boolean",
+                    "scope": "resource",
+                    "default": true,
+                    "description": "Show the errors of flake8 in Python files.",
+                    "order": 1
+                },
+                "42-toolkit.flake8.run": {
+                    "type": "string",
+                    "scope": "resource",
+                    "default": "onType",
+                    "enum": [
+                        "onType",
+                        "onSave"
+                    ],
+                    "enumItemLabels": [
+                        "While typing",
+                        "On save"
+                    ],
+                    "enumDescriptions": [
+                        "Half a second after you stop typing",
+                        "Only when the file is opened or saved"
+                    ],
+                    "description": "When the code is checked.",
+                    "order": 2
+                },
+                "42-toolkit.flake8.display": {
+                    "type": "string",
+                    "scope": "resource",
+                    "default": "line",
+                    "enum": [
+                        "line",
+                        "underline"
+                    ],
+                    "enumItemLabels": [
+                        "Highlight the line",
+                        "Underline"
+                    ],
+                    "enumDescriptions": [
+                        "Red background on the whole line",
+                        "Underline the exact place and list the errors in the Problems panel"
+                    ],
+                    "description": "How the errors are shown.",
+                    "order": 3
+                },
+                "42-toolkit.flake8.inlineMessages": {
+                    "type": "boolean",
+                    "scope": "resource",
+                    "default": true,
+                    "description": "Write the messages next to every line with an error. When off, they show only on hover.",
+                    "order": 4
+                },
+                "42-toolkit.flake8.path": {
+                    "type": "string",
+                    "scope": "machine-overridable",
+                    "default": "",
+                    "markdownDescription": "Path of the `flake8` to use. When empty, it is looked for in the `.venv` or `venv` of the file's folder and the folders above it, then in the `PATH`, then through `uvx`.",
+                    "order": 5
+                },
+                "42-toolkit.flake8.args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "scope": "resource",
+                    "default": [],
+                    "markdownDescription": "Extra options for flake8, one per item, such as `--max-line-length=100`.",
+                    "order": 6
+                },
+                "42-toolkit.mypy.enabled": {
+                    "type": "boolean",
+                    "scope": "resource",
+                    "default": true,
+                    "description": "Show the errors of mypy in Python files.",
+                    "order": 1
+                },
+                "42-toolkit.mypy.run": {
+                    "type": "string",
+                    "scope": "resource",
+                    "default": "onType",
+                    "enum": [
+                        "onType",
+                        "onSave"
+                    ],
+                    "enumItemLabels": [
+                        "While typing",
+                        "On save"
+                    ],
+                    "enumDescriptions": [
+                        "Half a second after you stop typing",
+                        "Only when the file is opened or saved"
+                    ],
+                    "description": "When the code is checked.",
+                    "order": 2
+                },
+                "42-toolkit.mypy.display": {
+                    "type": "string",
+                    "scope": "resource",
+                    "default": "line",
+                    "enum": [
+                        "line",
+                        "underline"
+                    ],
+                    "enumItemLabels": [
+                        "Highlight the line",
+                        "Underline"
+                    ],
+                    "enumDescriptions": [
+                        "Red background on the whole line",
+                        "Underline the exact place and list the errors in the Problems panel"
+                    ],
+                    "description": "How the errors are shown.",
+                    "order": 3
+                },
+                "42-toolkit.mypy.inlineMessages": {
+                    "type": "boolean",
+                    "scope": "resource",
+                    "default": true,
+                    "description": "Write the messages next to every line with an error. When off, they show only on hover.",
+                    "order": 4
+                },
+                "42-toolkit.mypy.path": {
+                    "type": "string",
+                    "scope": "machine-overridable",
+                    "default": "",
+                    "markdownDescription": "Path of the `mypy` to use. When empty, it is looked for in the `.venv` or `venv` of the file's folder and the folders above it, then in the `PATH`, then through `uvx`.",
+                    "order": 5
+                },
+                "42-toolkit.mypy.args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "scope": "resource",
+                    "default": [
+                        "--disallow-untyped-defs"
+                    ],
+                    "markdownDescription": "Extra options for mypy, one per item. By default, `--disallow-untyped-defs` reports the functions without type hints.",
+                    "order": 6
                 }
             }
         },
@@ -205,7 +346,7 @@
             },
             {
                 "id": "toolkit42.norminette.errorLine",
-                "description": "Background of a line with a norminette error.",
+                "description": "Background of a line with an error of norminette, flake8 or mypy.",
                 "defaults": {
                     "dark": "#FF7B7233",
                     "light": "#FF7B7240",
@@ -215,7 +356,7 @@
             },
             {
                 "id": "toolkit42.norminette.noticeLine",
-                "description": "Background of a line with a norminette notice only.",
+                "description": "Background of a line with a notice of norminette or a note of mypy only.",
                 "defaults": {
                     "dark": "#569CD633",
                     "light": "#569CD640",

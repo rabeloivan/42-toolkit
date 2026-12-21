@@ -2,7 +2,7 @@ const path = require("path");
 const vscode = require("vscode");
 const { renderHeader, updateHeader, supportsLanguage } = require("./header");
 const { registerLineCounter } = require("./lineCounterView");
-const { registerNorminette } = require("./norminetteView");
+const { registerLinters } = require("./linterView");
 
 const HEADER_LINES = 11;
 
@@ -73,7 +73,7 @@ function activate(context) {
         vscode.workspace.onWillSaveTextDocument(updateOnSave)
     );
     registerLineCounter(context);
-    registerNorminette(context);
+    registerLinters(context);
 }
 
 module.exports = { activate };
