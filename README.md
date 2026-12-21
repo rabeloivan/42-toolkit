@@ -1,8 +1,11 @@
 # 42 Toolkit
 
-One VS Code extension for the tools 42 students use every day. It has the **42 header**,
-**norminette**, **flake8** and **mypy** errors as you type, a **line counter** for C functions
-and a theme, **42 Dark Blue**; more is [planned](#roadmap).
+One VS Code extension for the tools 42 students use every day:
+
+- **[Norminette, flake8 and mypy](#norminette-flake8-and-mypy):** errors in your code as you type.
+- **[Line counter](#line-counter):** how many lines each C function has.
+- **[42 header](#42-header):** inserted with a shortcut and updated on save.
+- **[42 Dark Blue](#42-dark-blue):** a dark theme that keeps keywords blue.
 
 > Unofficial, not affiliated with 42 or Microsoft. Made by a 42 student, for 42 students.
 
@@ -10,19 +13,90 @@ and a theme, **42 Dark Blue**; more is [planned](#roadmap).
 
 1. Download the `.vsix` file from the
    [latest release](https://github.com/rabeloivan/42-toolkit/releases/latest).
-2. In VS Code, open the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` on Linux)
-   and run **Extensions: Install from VSIX...**.
+2. In VS Code, open the Command Palette (`Cmd+Shift+P` on macOS, `Ctrl+Shift+P` on Linux),
+   run **Extensions: Install from VSIX...** and choose the file.
 3. Set your login and email for the [header](#42-header).
-4. Run **Preferences: Color Theme** and choose **42 Dark Blue**.
 
-To update, install the `.vsix` file of the newer release the same way. It needs VS Code
-1.90 or newer.
+To update, do the same with the newer file. It needs VS Code 1.90 or newer. To change any
+setting below, open the VS Code settings and search for `42 Toolkit`.
+
+## Norminette, flake8 and mypy
+
+Half a second after you stop typing, lines with errors turn red and show the message, even
+before you save. norminette checks `.c` and `.h` files:
+
+![A C file with norm errors: each line is red, with the message next to the code](assets/norminette.png)
+
+flake8 and mypy check `.py` files, together:
+
+![A Python file with flake8 and mypy errors: each line is red, with the messages next to the code](assets/flake8-mypy.png)
+
+Hover the code to see which tool reported the error. Blue lines have only a notice, which is not
+an error. While the code is incomplete, such as with a parenthesis still open, the last errors
+stay.
+
+**Which one is used?** The one you already have: first the `.venv` or `venv` of the file's folder
+or of the folders above it, then the command in your terminal, then `uvx`. If there is none, a
+warning shows how to install it.
+
+Each tool has its own settings, such as `42-toolkit.norminette.run` or `42-toolkit.mypy.args`:
+
+| Setting | Values |
+| --- | --- |
+| `enabled` | `true` (default) or `false` |
+| `run` | `onType` (default) or `onSave` |
+| `display` | `line` (default): red line. `underline`: underlines the exact place and lists the errors in the **Problems** panel |
+| `inlineMessages` | `true` (default): messages next to the line. `false`: only on hover |
+| `path` | The program to use, such as `~/42/env/bin/norminette`, if it is not found by itself |
+| `args` | Extra options, for flake8 and mypy only |
+
+<details>
+<summary><b>How do flake8 and mypy choose their options?</b></summary>
+
+They follow the configuration files of your project, such as `setup.cfg` or `mypy.ini`. By default,
+mypy also gets `--disallow-untyped-defs`, so functions without type hints are errors. To change
+that, set `42-toolkit.mypy.args`, for example to `["--strict"]` or `[]`.
+
+</details>
+
+<details>
+<summary><b>mypy does not find a library I installed.</b></summary>
+
+Install mypy in the same environment as the library.
+
+</details>
+
+<details>
+<summary><b>It says a tool could not check the code.</b></summary>
+
+It may be too old: norminette must support `--format json`, and mypy `--output json`. Update it.
+
+</details>
+
+<details>
+<summary><b>The same error appears twice.</b></summary>
+
+Another extension runs the same tool. Disable one of them.
+
+</details>
+
+## Line Counter
+
+Each function in `.c` and `.h` files shows its number of lines, counted as norminette does: gray up
+to 20, yellow up to 25 and red above the limit.
+
+![Four C functions with their line counts in gray, yellow and red](assets/line-counter.png)
+
+| Setting | Values |
+| --- | --- |
+| `42-toolkit.lineCounter.enabled` | `true` (default) or `false` |
+| `42-toolkit.lineCounter.style` | `number` (default): `16/25`. `bar`, as in the image: `▰▰▰▰▰▰▱▱▱▱ 16/25`. `text`: `16/25 lines` |
+| `42-toolkit.lineCounter.position` | `closingBrace` (default) or `openingBrace` |
 
 ## 42 Header
 
-Press `Cmd+Alt+H` on macOS or `Ctrl+Alt+H` on Linux to insert the standard 42 header, or run
-**42 Toolkit: Insert 42 Header**. When you save a changed file that has one, its file name,
-author and `Updated` line are refreshed; the `Created` line stays.
+Press `Cmd+Alt+H` on macOS or `Ctrl+Alt+H` on Linux, or run **42 Toolkit: Insert 42 Header**. When
+you save a changed file, its header is updated.
 
 Set your login and email in your settings:
 
@@ -33,145 +107,49 @@ Set your login and email in your settings:
 }
 ```
 
-If they are empty, the settings of the
-[42 Header](https://github.com/kube/vscode-42header) extension are used, then `$USER` and
-`<login>@student.42.fr`.
+If they are empty, the settings of the [42 Header](https://github.com/kube/vscode-42header)
+extension are used, then `$USER`. If you have that extension, uninstall it: while it is installed,
+it handles the updates on save.
 
-In Python files the header is 79 columns wide, so flake8 accepts it. If the 42 Header
-extension is also installed, it keeps handling updates on save: uninstall it to use this one.
-
-## Norminette, flake8 and mypy
-
-norminette checks `.c` and `.h` files; flake8 and mypy check `.py` files. Lines with errors turn
-red half a second after you stop typing, even before you save. The errors are written next to
-the line; hover its code to see which tool each one comes from. To see them only on hover, turn
-off `inlineMessages`. Blue lines have only a notice or a note, which is not an error. While the
-code is incomplete, such as with a parenthesis still open, the last errors stay.
-
-The extension uses the tools you have. It looks for each one in this order:
-
-1. The `.venv` or `venv` of the file's folder, then of the folders above it.
-2. The command in your `PATH`.
-3. `uvx`, if you have [uv](https://docs.astral.sh/uv/). The first time, uv downloads the tool.
-
-If one is missing, install [norminette](https://github.com/42school/norminette),
-[flake8](https://flake8.pycqa.org) or [mypy](https://mypy.readthedocs.io). norminette must support
-`--format json` and mypy `--output json`; if yours is older, update it.
-
-Each tool has its own settings. For norminette they start with `42-toolkit.norminette.`, and
-likewise for `flake8` and `mypy`:
-
-| Setting | What it does |
-| --- | --- |
-| `enabled` | Set to `false` to turn the tool off |
-| `run` | `onType` (default) or `onSave` |
-| `display` | `line` (default), or `underline` to underline the exact place and list the errors in the **Problems** panel |
-| `inlineMessages` | Messages next to every line with an error (default); set to `false` to show them only on hover |
-| `path` | Use only the program at this path |
-| `args` | Extra options, for flake8 and mypy only |
-
-You only need `path` if the tool is somewhere else, such as an environment with another name, or
-to always use the same one. Set it to the program, not to the folder of the environment:
-
-```json
-{
-  "42-toolkit.norminette.path": "~/42/env/bin/norminette"
-}
-```
-
-Only that program is then used; if it does not exist, a warning is shown.
-
-flake8 and mypy run from the closest folder with a `Makefile`, a `.git` or one of their
-configuration files, and follow that configuration. By default, mypy also gets
-`--disallow-untyped-defs`, so functions without type hints are errors. To change its options:
-
-```json
-{
-  "42-toolkit.mypy.args": ["--strict"]
-}
-```
-
-If mypy does not find a library you installed, install mypy in the same environment as it.
-
-To change the colors, set `toolkit42.norminette.errorLine` and `.noticeLine` in
-`workbench.colorCustomizations`; the three tools share them. If another extension runs the same
-tool, disable one of them, or each error may appear twice.
-
-## Line Counter
-
-Each function in `.c` and `.h` files shows its number of lines against the limit of 25,
-counted as norminette does. Choose how it looks and where it goes; every combination works:
-
-| `42-toolkit.lineCounter.style` | What you see |
-| --- | --- |
-| `number` (default) | `16/25` |
-| `bar` | `▰▰▰▰▰▰▱▱▱▱ 16/25` |
-| `text` | `16/25 lines` |
-
-| `42-toolkit.lineCounter.position` | Where |
-| --- | --- |
-| `closingBrace` (default) | Next to the `}` |
-| `openingBrace` | Next to the `{` |
-
-The count is gray up to 20 lines, yellow up to 25 and red after that. In dark themes these are
-colors of 42 Dark Blue; to change them, set `toolkit42.lineCounter.ok`, `.near` and `.over` in
-`workbench.colorCustomizations`. To hide the counter, set `42-toolkit.lineCounter.enabled` to
-`false`.
+In Python files the header has 79 columns instead of 80, so flake8 accepts it.
 
 ## 42 Dark Blue
 
-VS Code 1.149 turned the keywords of its Dark 2026 theme blue, and 1.150 turned them red
-again. 42 Dark Blue is a standalone copy of the blue version, so VS Code updates do not
-change its colors.
+Run **Preferences: Color Theme** and choose **42 Dark Blue**. It is a copy of the Dark 2026 theme of
+VS Code 1.149, with blue keywords; later versions turned them red.
 
-| Element in C and C++ | Color |
-| --- | --- |
-| Keywords, built-in types, preprocessor directives | `#569CD6` |
-| Functions | `#D2A8FF` |
-| Parameters | `#FFA657` |
-| Your own types (C++ mode, `.h` files included) | `#4EC9B0` |
-| Strings and included headers | `#A5D6FF` |
-| Numbers | `#B5CEA8` |
-| Comments | `#8B949E` |
-| Editor background | `#121314` |
+<details>
+<summary><b>The colors differ between <code>.c</code> and <code>.h</code> files.</b></summary>
 
-**Colors differ between `.c` and `.h` files?** VS Code opens `.h` files as C++, which
-highlights more elements. Add `"files.associations": { "*.h": "c" }` to your settings to
-treat them as C.
+VS Code opens `.h` files as C++. To treat them as C, add `"files.associations": { "*.h": "c" }` to
+your settings.
 
-**Colors differ from the table?** A language extension, such as Microsoft's C/C++, can
-recolor code on top of the theme. Set `"editor.semanticHighlighting.enabled": false` to use
-only the theme's syntax rules.
+</details>
 
-## Roadmap
+<details>
+<summary><b>Another extension changes the colors of the theme.</b></summary>
 
-Checked items are available; the others are planned, in no fixed order:
+Set `"editor.semanticHighlighting.enabled": false` to use only the colors of the theme.
 
-- [x] **Theme:** 42 Dark Blue
-- [x] **42 header:** insert the header and keep it up to date
-- [x] **Line counter:** show how many lines each C function has
-- [x] **Norminette:** show norm errors in the editor
-- [x] **flake8 and mypy:** show their errors for the Python projects
-- [ ] **More themes**
+</details>
 
-Missing something you use at 42?
+<details>
+<summary><b>Can I change the colors of the errors and of the line counter?</b></summary>
+
+Yes, in `workbench.colorCustomizations`: `toolkit42.norminette.errorLine` and `.noticeLine`, for the
+three tools, and `toolkit42.lineCounter.ok`, `.near` and `.over`.
+
+</details>
+
+## Help
+
+Found a bug, or missing something you use at 42?
 [Open an issue](https://github.com/rabeloivan/42-toolkit/issues/new).
-
-## Build From Source
-
-With Node.js installed:
-
-```bash
-git clone https://github.com/rabeloivan/42-toolkit.git
-cd 42-toolkit
-npx @vscode/vsce package
-```
 
 ## License
 
 MIT, see [LICENSE](LICENSE). The theme files come from
 [Visual Studio Code 1.149.0](https://github.com/microsoft/vscode/tree/fd90a6deb021003d28f232fd2199a70348aa3d28/extensions/theme-defaults/themes)
-by Microsoft, also MIT; only the theme's name was changed.
-
-The header follows 42's own [vim plugin](https://github.com/42paris/42header), and its
-shortcut and languages follow [42 Header](https://github.com/kube/vscode-42header) by kube.
+by Microsoft, also MIT; only the theme's name was changed. The header follows 42's own
+[vim plugin](https://github.com/42paris/42header), and its shortcut and languages follow
+[42 Header](https://github.com/kube/vscode-42header) by kube.
