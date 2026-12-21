@@ -127,7 +127,7 @@ Run **Preferences: Color Theme** and choose one:
 | Theme | What it is |
 | --- | --- |
 | **42 Dark Blue** | The Dark 2026 theme of VS Code 1.149, with blue keywords; later versions turned them red |
-| **Gruvbox Dark**, **Gruvbox Light** | The warm, retro colors of [Gruvbox](https://github.com/morhetz/gruvbox), with medium contrast |
+| **Gruvbox Dark**, **Gruvbox Light** | The warm, retro colors of [Gruvbox](https://github.com/morhetz/gruvbox); each also comes as **Hard**, with more contrast, and **Soft**, with less |
 
 The line counter and the lines with errors follow the colors of each one.
 
