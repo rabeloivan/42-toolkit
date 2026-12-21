@@ -4,8 +4,6 @@ One VS Code extension for the tools 42 students use every day. It has the **42 h
 a **line counter** for C functions and a theme, **42 Dark Blue**; the linters are
 [planned](#roadmap).
 
-![42 Dark Blue on a C file: blue keywords, purple functions, orange parameters](assets/42-dark-blue.png)
-
 > Unofficial, not affiliated with 42 or Microsoft. Made by a 42 student, for 42 students.
 
 ## Install
@@ -55,11 +53,13 @@ counted as norminette does. Choose how it looks and where it goes; every combina
 
 | `42-toolkit.lineCounter.position` | Where |
 | --- | --- |
-| `openingBrace` (default) | Next to the `{` |
-| `closingBrace` | Next to the `}` |
+| `closingBrace` (default) | Next to the `}` |
+| `openingBrace` | Next to the `{` |
 
-The count is gray up to 20 lines, yellow up to 25 and red after that. To hide the counter, set
-`42-toolkit.lineCounter.enabled` to `false`.
+The count is gray up to 20 lines, yellow up to 25 and red after that. In dark themes these are
+colors of 42 Dark Blue; to change them, set `toolkit42.lineCounter.ok`, `.near` and `.over` in
+`workbench.colorCustomizations`. To hide the counter, set `42-toolkit.lineCounter.enabled` to
+`false`.
 
 ## 42 Dark Blue
 
@@ -82,7 +82,7 @@ change its colors.
 highlights more elements. Add `"files.associations": { "*.h": "c" }` to your settings to
 treat them as C.
 
-**Colors differ from the screenshot?** A language extension, such as Microsoft's C/C++, can
+**Colors differ from the table?** A language extension, such as Microsoft's C/C++, can
 recolor code on top of the theme. Set `"editor.semanticHighlighting.enabled": false` to use
 only the theme's syntax rules.
 

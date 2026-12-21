@@ -2,7 +2,7 @@
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
     "description": "An unofficial VS Code extension for 42 students: the 42 header, a function line counter and a dark theme that keeps keywords blue.",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
@@ -95,7 +95,7 @@
                 "42-toolkit.lineCounter.position": {
                     "type": "string",
                     "scope": "resource",
-                    "default": "openingBrace",
+                    "default": "closingBrace",
                     "enum": [
                         "openingBrace",
                         "closingBrace"
@@ -113,6 +113,38 @@
                 }
             }
         },
+        "colors": [
+            {
+                "id": "toolkit42.lineCounter.ok",
+                "description": "Line counter of a function with up to 20 lines.",
+                "defaults": {
+                    "dark": "#8B949E",
+                    "light": "editorCodeLens.foreground",
+                    "highContrast": "editorCodeLens.foreground",
+                    "highContrastLight": "editorCodeLens.foreground"
+                }
+            },
+            {
+                "id": "toolkit42.lineCounter.near",
+                "description": "Line counter of a function with 21 to 25 lines.",
+                "defaults": {
+                    "dark": "#E5BA7D",
+                    "light": "editorWarning.foreground",
+                    "highContrast": "editorWarning.foreground",
+                    "highContrastLight": "editorWarning.foreground"
+                }
+            },
+            {
+                "id": "toolkit42.lineCounter.over",
+                "description": "Line counter of a function with more than 25 lines.",
+                "defaults": {
+                    "dark": "#FF7B72",
+                    "light": "editorError.foreground",
+                    "highContrast": "editorError.foreground",
+                    "highContrastLight": "editorError.foreground"
+                }
+            }
+        ],
         "themes": [
             {
                 "label": "42 Dark Blue",

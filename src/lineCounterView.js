@@ -2,7 +2,7 @@ const vscode = require("vscode");
 const { findFunctions, describe } = require("./lineCounter");
 
 const SECTION = "42-toolkit.lineCounter";
-const COLORS = { ok: "editorCodeLens.foreground", near: "editorWarning.foreground", over: "editorError.foreground" };
+const COLORS = { ok: "toolkit42.lineCounter.ok", near: "toolkit42.lineCounter.near", over: "toolkit42.lineCounter.over" };
 
 // The norm limits C functions; VS Code opens .h files as C++.
 const isC = (document) => document.languageId === "c"
@@ -14,9 +14,9 @@ function getCounts(document) {
     if (!isC(document) || !config.get("enabled")) return [];
 
     const style = config.get("style");
-    const atClosing = config.get("position") === "closingBrace";
+    const atOpening = config.get("position") === "openingBrace";
     return findFunctions(document.getText()).map(({ openLine, closeLine, count }) => (
-        { ...describe(count, style), line: atClosing ? closeLine : openLine }
+        { ...describe(count, style), line: atOpening ? openLine : closeLine }
     ));
 }
 
