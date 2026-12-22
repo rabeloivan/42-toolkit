@@ -31,8 +31,8 @@ and run **Extensions: Install from VSIX...**.
 
 ## Norminette, flake8 and mypy
 
-Half a second after you stop typing, lines with errors turn red and show the message, even
-before you save. norminette checks `.c` and `.h` files:
+When you open or save a file, lines with errors turn red and show the message. norminette
+checks `.c` and `.h` files:
 
 ![A C file with norm errors: each line is red, with the message next to the code](assets/norminette.png)
 
@@ -40,10 +40,12 @@ flake8 and mypy check `.py` files, together:
 
 ![A Python file with flake8 and mypy errors: each line is red, with the messages next to the code](assets/flake8-mypy.png)
 
-New errors on the line you are writing wait until you move to another line or save.
-
 Hover the code to see which tool reported the error. Blue lines have only a notice, which is not
-an error. While the code is incomplete, such as with a parenthesis still open, the last errors
+an error.
+
+To see the errors while you type, set `run` to `onType`: they update half a second after you stop
+typing, even before you save. New errors on the line you are writing wait until you move to another
+line or save. While the code is incomplete, such as with a parenthesis still open, the last errors
 stay.
 
 **Which one is used?** The one you already have: first the `.venv` or `venv` of the file's folder
@@ -55,7 +57,7 @@ Each tool has its own settings, such as `42-toolkit.norminette.run` or `42-toolk
 | Setting | Values |
 | --- | --- |
 | `enabled` | `true` (default) or `false` |
-| `run` | `onType` (default) or `onSave` |
+| `run` | `onSave` (default) or `onType` |
 | `display` | `line` (default): red line. `underline`: underlines the exact place and lists the errors in the **Problems** panel |
 | `inlineMessages` | `true` (default): messages next to the line. `false`: only on hover |
 | `path` | The program to use, such as `~/42/env/bin/norminette`, if it is not found by itself |

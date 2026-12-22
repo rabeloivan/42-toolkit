@@ -143,7 +143,7 @@
                 "42-toolkit.norminette.run": {
                     "type": "string",
                     "scope": "resource",
-                    "default": "onType",
+                    "default": "onSave",
                     "enum": [
                         "onType",
                         "onSave"
@@ -202,7 +202,7 @@
                 "42-toolkit.flake8.run": {
                     "type": "string",
                     "scope": "resource",
-                    "default": "onType",
+                    "default": "onSave",
                     "enum": [
                         "onType",
                         "onSave"
@@ -271,7 +271,7 @@
                 "42-toolkit.mypy.run": {
                     "type": "string",
                     "scope": "resource",
-                    "default": "onType",
+                    "default": "onSave",
                     "enum": [
                         "onType",
                         "onSave"
