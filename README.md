@@ -2,7 +2,7 @@
 
 One VS Code extension for the tools 42 students use every day:
 
-- **[Norminette, flake8 and mypy](#norminette-flake8-and-mypy):** errors in your code as you type.
+- **[Norminette, flake8 and mypy](#norminette-flake8-and-mypy):** errors in your code when you save, or as you type.
 - **[Line counter](#line-counter):** how many lines each C function has.
 - **[42 header](#42-header):** inserted with a shortcut and updated on save.
 - **[Themes](#themes):** 42 Dark Blue, which keeps keywords blue, and Gruvbox, dark and light.
