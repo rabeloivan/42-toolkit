@@ -2,7 +2,7 @@
     "name": "42-toolkit",
     "displayName": "42 Toolkit",
     "description": "An unofficial VS Code extension for 42 students: norminette, flake8 and mypy errors as you type, a function line counter, the 42 header, and color themes.",
-    "version": "0.9.1",
+    "version": "0.10.0",
     "publisher": "ivanrabelo",
     "license": "MIT",
     "icon": "images/icon.png",
