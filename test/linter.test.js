@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { findCommands, findRoot, getSpan, groupByLine, mergeGroups, moveLines, check } = require("../src/linter");
+const { findCommands, findRoot, getSpan, groupByLine, holdBack, mergeGroups, moveLines, check } = require("../src/linter");
 const norminette = require("../src/norminette");
 const flake8 = require("../src/flake8");
 const mypy = require("../src/mypy");
@@ -142,6 +142,17 @@ test("errors on the same line are shown together", () => {
         { row: 0, notice: true, errors: [b] },
         { row: 4, notice: false, errors: [d] }
     ]);
+});
+
+test("new errors on the line being typed are held back", () => {
+    const [typed, known, other, last] = [
+        { name: "A", line: 3 }, { name: "B", line: 3 }, { name: "A", line: 1 }, { name: "C", line: 9 }
+    ];
+    const shown = [{ row: 2, errors: [{ name: "B", line: 7 }] }, { row: 0, errors: [{ name: "A", line: 1 }] }];
+    const errors = [typed, known, other, last];
+    assert.deepEqual(holdBack(errors, shown, [2], 5), { visible: [known, other, last], held: [typed] });
+    assert.deepEqual(holdBack(errors, [], [2, 4], 5), { visible: [other], held: [typed, known, last] });
+    assert.deepEqual(holdBack(errors, [], [], 5), { visible: errors, held: [] });
 });
 
 test("the errors of several tools on a line are merged", () => {

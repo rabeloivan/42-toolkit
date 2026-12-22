@@ -153,7 +153,7 @@
                         "On save"
                     ],
                     "enumDescriptions": [
-                        "Half a second after you stop typing",
+                        "Half a second after you stop typing; new errors on the line you are writing wait until you leave it or save",
                         "Only when the file is opened or saved"
                     ],
                     "description": "When the code is checked.",
@@ -212,7 +212,7 @@
                         "On save"
                     ],
                     "enumDescriptions": [
-                        "Half a second after you stop typing",
+                        "Half a second after you stop typing; new errors on the line you are writing wait until you leave it or save",
                         "Only when the file is opened or saved"
                     ],
                     "description": "When the code is checked.",
@@ -281,7 +281,7 @@
                         "On save"
                     ],
                     "enumDescriptions": [
-                        "Half a second after you stop typing",
+                        "Half a second after you stop typing; new errors on the line you are writing wait until you leave it or save",
                         "Only when the file is opened or saved"
                     ],
                     "description": "When the code is checked.",

@@ -1,7 +1,7 @@
 const os = require("os");
 const path = require("path");
 const vscode = require("vscode");
-const { findCommands, findRoot, getSpan, groupByLine, mergeGroups, moveLines, check } = require("./linter");
+const { findCommands, findRoot, getSpan, groupByLine, holdBack, mergeGroups, moveLines, check } = require("./linter");
 
 const TOOLS = [require("./norminette"), require("./flake8"), require("./mypy")];
 const DELAY = 500; // after the last key
@@ -25,6 +25,12 @@ function toDiagnostic(tool, lines, { name, text, notice, line, column, length })
     diagnostic.source = tool.name;
     diagnostic.code = name;
     return diagnostic;
+}
+
+/** Return the lines with a cursor, when the document is the one in use. */
+function getCursorRows(document) {
+    const editor = vscode.window.activeTextEditor;
+    return editor?.document === document ? editor.selections.map(({ active }) => active.line) : [];
 }
 
 const getLine = (document, { row }) => document.lineAt(Math.min(row, document.lineCount - 1));
@@ -52,7 +58,7 @@ function createLineType(color, ruler) {
     });
 }
 
-/** Create what shows the errors: show(tool, document, lines, errors), move, draw and forget. */
+/** Create what shows the errors: show(tool, document, lines, errors), getShown, move, draw and forget. */
 function createDisplay(context) {
     const errorLine = createLineType("toolkit42.norminette.errorLine", "editorOverviewRuler.errorForeground");
     const noticeLine = createLineType("toolkit42.norminette.noticeLine", "editorOverviewRuler.infoForeground");
@@ -86,6 +92,7 @@ function createDisplay(context) {
 
     return {
         draw,
+        getShown: (tool, document) => marked.get(tool).get(document) ?? [],
         show(tool, document, lines, errors) {
             const underline = getConfig(tool, document).get("display") === "underline";
             diagnostics.get(tool).set(document.uri, underline ? errors.map((error) => toDiagnostic(tool, lines, error)) : []);
@@ -104,7 +111,8 @@ function createDisplay(context) {
 
 function registerLinters(context) {
     const display = createDisplay(context);
-    const pending = new Map(TOOLS.map((tool) => [tool, new Map()])); // tool -> document -> its last check
+    const pending = new Map(TOOLS.map((tool) => [tool, new Map()])); // tool -> document -> its last check, with the errors it holds back
+    const autoSaved = new WeakSet(); // documents whose last save came from the auto save delay
     const warned = new Set();
 
     const cancel = (tool, document) => {
@@ -123,6 +131,24 @@ function registerLinters(context) {
         if (choice === settings) vscode.commands.executeCommand("workbench.action.openSettings", getSection(tool));
     };
 
+    /** Show the errors found while typing, except the new ones on the line with the cursor. */
+    const showTyped = (tool, document, last, lines, errors) => {
+        const { visible, held } = holdBack(errors, display.getShown(tool, document), getCursorRows(document), lines.length);
+        display.show(tool, document, lines, visible);
+        last.held = held.length ? { rows: groupByLine(held, lines.length).map(({ row }) => row), lines, errors } : undefined;
+    };
+
+    /** Show the errors held back on the lines that the cursor has left. */
+    const release = () => {
+        for (const [tool, documents] of pending) {
+            for (const [document, last] of documents) {
+                if (!last.held) continue;
+                const cursors = getCursorRows(document);
+                if (last.held.rows.some((row) => !cursors.includes(row))) showTyped(tool, document, last, last.held.lines, last.held.errors);
+            }
+        }
+    };
+
     /** Check a document. While typing, code that cannot be parsed keeps the errors it had. */
     const update = async (tool, document, typing, signal) => {
         const { fileName: file } = document;
@@ -135,13 +161,15 @@ function registerLinters(context) {
             cache: path.join(context.globalStorageUri.fsPath, tool.name),
             signal
         });
-        if (!result) return;
+        if (!result || signal.aborted) return;
         if (result.missing) {
             warnOnce(tool, configured ? `${tool.name} was not found at ${configured}.` : `${tool.name} was not found, so its errors are not shown.`);
         } else if (result.failure) {
             warnOnce(tool, `${tool.name} could not check the code: ${result.failure}`);
-        } else if (result.complete || !typing) {
+        } else if (!typing) {
             display.show(tool, document, code.split(/\r?\n/), result.errors);
+        } else if (result.complete) {
+            showTyped(tool, document, pending.get(tool).get(document), code.split(/\r?\n/), result.errors);
         }
     };
 
@@ -168,12 +196,22 @@ function registerLinters(context) {
             editors.forEach(display.draw);
             scheduleNew();
         }),
+        vscode.window.onDidChangeTextEditorSelection(release),
+        vscode.window.onDidChangeActiveTextEditor(release),
         vscode.workspace.onDidChangeTextDocument(({ document, contentChanges }) => {
             if (!contentChanges.length) return;
             display.move(document, contentChanges);
             for (const tool of getTools(document)) if (getConfig(tool, document).get("run") === "onType") schedule(tool, document, true);
         }),
-        vscode.workspace.onDidSaveTextDocument((document) => getTools(document).forEach((tool) => schedule(tool, document))),
+        vscode.workspace.onWillSaveTextDocument(({ document, reason }) => {
+            if (reason === vscode.TextDocumentSaveReason.AfterDelay) autoSaved.add(document);
+            else autoSaved.delete(document);
+        }),
+        vscode.workspace.onDidSaveTextDocument((document) => {
+            // An auto save after a delay happens in the middle of a line, so it counts as typing.
+            const isTyping = (tool) => autoSaved.has(document) && getConfig(tool, document).get("run") === "onType";
+            for (const tool of getTools(document)) schedule(tool, document, isTyping(tool));
+        }),
         vscode.workspace.onDidCloseTextDocument((document) => {
             for (const tool of getTools(document)) cancel(tool, document);
             display.forget(document);

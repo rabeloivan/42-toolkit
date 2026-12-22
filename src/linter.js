@@ -60,11 +60,27 @@ function getSpan(line, column, length, tab) {
     return [start, end];
 }
 
+const getRow = ({ line }, lineCount) => Math.min(line, lineCount) - 1;
+
+/**
+ * Split the errors in { visible, held }: held are those on `rows`, the lines being typed, unless
+ * `shown`, the groups on screen, already has an error with the same name on that line.
+ */
+function holdBack(errors, shown, rows, lineCount) {
+    const isShown = (row, name) => shown.some((group) => group.row === row && group.errors.some((error) => error.name === name));
+    const [visible, held] = [[], []];
+    for (const error of errors) {
+        const row = getRow(error, lineCount);
+        (rows.includes(row) && !isShown(row, error.name) ? held : visible).push(error);
+    }
+    return { visible, held };
+}
+
 /** Join the errors of each line as { row, notice, errors }; `notice` when none of them is an error. */
 function groupByLine(errors, lineCount) {
     const groups = new Map();
     for (const error of errors) {
-        const row = Math.min(error.line, lineCount) - 1;
+        const row = getRow(error, lineCount);
         const group = groups.get(row) ?? { row, notice: true, errors: [] };
         group.notice &&= error.notice;
         group.errors.push(error);
@@ -143,4 +159,4 @@ async function check(tool, commands, file, code, options = {}) {
     }
 }
 
-module.exports = { findCommands, findRoot, getSpan, groupByLine, mergeGroups, moveLines, check };
+module.exports = { findCommands, findRoot, getSpan, groupByLine, holdBack, mergeGroups, moveLines, check };

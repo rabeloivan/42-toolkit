@@ -40,6 +40,8 @@ flake8 and mypy check `.py` files, together:
 
 ![A Python file with flake8 and mypy errors: each line is red, with the messages next to the code](assets/flake8-mypy.png)
 
+New errors on the line you are writing wait until you move to another line or save.
+
 Hover the code to see which tool reported the error. Blue lines have only a notice, which is not
 an error. While the code is incomplete, such as with a parenthesis still open, the last errors
 stay.
