@@ -1,42 +1,50 @@
 # 42 Toolkit
 
-One VS Code extension for the tools 42 students use every day:
+A VS Code extension for 42 students, with the tools they use every day in one place:
 
 - **[Norminette, flake8 and mypy](#norminette-flake8-and-mypy):** errors in your code when you save, or as you type.
 - **[Line counter](#line-counter):** how many lines each C function has.
 - **[42 header](#42-header):** inserted with a shortcut and updated on save.
 - **[Themes](#themes):** 42 Dark Blue, which keeps keywords blue, and Gruvbox, dark and light.
 
-> Unofficial, not affiliated with 42 or Microsoft. Made by a 42 student, for 42 students.
+> Unofficial, not affiliated with 42 or Microsoft.
+
+![A C file with the 42 header, a line count after each function, and the norm errors in red with their messages](assets/norminette.png)
 
 ## Install
 
 1. In VS Code, open the Extensions view (`Cmd+Shift+X` on macOS, `Ctrl+Shift+X` on Linux).
 2. Search for **42 Toolkit** and click **Install**, or start from its
    [Marketplace page](https://marketplace.visualstudio.com/items?itemName=ivanrabelo.42-toolkit).
-   Updates are automatic.
 3. Set your login and email for the [header](#42-header).
 
 It needs VS Code 1.90 or newer. To change any setting below, open the VS Code settings and search
 for `42 Toolkit`.
 
 <details>
+<summary><b>Can I install it from the terminal?</b></summary>
+
+Yes, if the `code` command is available:
+
+```bash
+code --install-extension ivanrabelo.42-toolkit
+```
+
+</details>
+
+<details>
 <summary><b>Can I install it without the Marketplace?</b></summary>
 
 Yes. Download the `.vsix` file from the
 [latest release](https://github.com/rabeloivan/42-toolkit/releases/latest), open the Command Palette
-and run **Extensions: Install from VSIX...**.
+and run **Extensions: Install from VSIX...**. A copy installed this way does not update by itself.
 
 </details>
 
 ## Norminette, flake8 and mypy
 
 When you open or save a file, lines with errors turn red and show the message. norminette
-checks `.c` and `.h` files:
-
-![A C file with norm errors: each line is red, with the message next to the code](assets/norminette.png)
-
-flake8 and mypy check `.py` files, together:
+checks `.c` and `.h` files, as in the image at the top. flake8 and mypy check `.py` files, together:
 
 ![A Python file with flake8 and mypy errors: each line is red, with the messages next to the code](assets/flake8-mypy.png)
 
@@ -109,7 +117,8 @@ to 20, yellow up to 25 and red above the limit.
 ## 42 Header
 
 Press `Cmd+Alt+H` on macOS or `Ctrl+Alt+H` on Linux, or run **42 Toolkit: Insert 42 Header**. When
-you save a changed file, its header is updated.
+you save a changed file, its header is updated. It works in C, C++, Python, Makefiles, shell scripts and
+other common languages.
 
 Set your login and email in your settings:
 
@@ -121,7 +130,7 @@ Set your login and email in your settings:
 ```
 
 If they are empty, the settings of the [42 Header](https://github.com/kube/vscode-42header)
-extension are used, then `$USER`. If you have that extension, uninstall it: while it is installed,
+extension are used, then `$USER` and `<login>@student.42.fr`. If you have that extension, uninstall it: while it is installed,
 it handles the updates on save.
 
 In Python files the header has 79 columns instead of 80, so flake8 accepts it.
@@ -160,23 +169,57 @@ three tools, and `toolkit42.lineCounter.ok`, `.near` and `.over`.
 
 </details>
 
+## Limits
+
+- It does not install norminette, flake8 or mypy: it uses the ones you have.
+- It is tested on macOS and Linux only.
+- The line counter does not cover C++ files, where the 25-line limit does not apply.
+- On Linux, norminette cannot check a file larger than 128 KB: you see a warning instead.
+- With `display` set to `underline`, flake8 and mypy errors can be underlined a few characters off when there are accents
+  before them on the line.
+
+## Update and Uninstall
+
+VS Code updates it by itself. To remove it, find **42 Toolkit** in the Extensions view and click **Uninstall**, or run:
+
+```bash
+code --uninstall-extension ivanrabelo.42-toolkit
+```
+
 ## Roadmap
 
 - **Setup check:** see what is missing to work in C and Python, from the compiler to the linters and
   the VS Code extensions, and how to install it.
 - **More themes.**
 
+## Development
+
+It is plain JavaScript, with no dependencies and no build step. From a clone of the repository, run the tests, then open
+VS Code with your copy of the extension:
+
+```bash
+npm test
+code --extensionDevelopmentPath="$PWD"
+```
+
+The logic that does not need VS Code is in its own files in [`src/`](src), such as `linter.js` and `header.js`, and is
+tested in [`test/`](test). `extension.js` and the files ending in `View.js` connect it to the editor.
+
 ## Help
 
-Found a bug, or missing something you use at 42?
-[Open an issue](https://github.com/rabeloivan/42-toolkit/issues/new).
+Found a bug? [Open an issue](https://github.com/rabeloivan/42-toolkit/issues/new).
+
+## Acknowledgments
+
+- **42 Dark Blue:** its files come from
+  [Visual Studio Code 1.149.0](https://github.com/microsoft/vscode/tree/fd90a6deb021003d28f232fd2199a70348aa3d28/extensions/theme-defaults/themes)
+  by Microsoft, MIT license. Only the theme's name was changed.
+- **Gruvbox:** the themes come from the [VS Code version](https://github.com/jdinhify/vscode-theme-gruvbox) 1.29.2 by JD,
+  MIT license, with a shorter name, clearer inline messages and the colors of this extension. The palette is by Pavel
+  Pertsev (morhetz).
+- **42 header:** it follows 42's own [vim plugin](https://github.com/42paris/42header). Its shortcut and languages follow
+  [42 Header](https://github.com/kube/vscode-42header) by kube, MIT license.
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The files of 42 Dark Blue come from
-[Visual Studio Code 1.149.0](https://github.com/microsoft/vscode/tree/fd90a6deb021003d28f232fd2199a70348aa3d28/extensions/theme-defaults/themes)
-by Microsoft, also MIT; only the theme's name was changed. The Gruvbox themes come from the
-[VS Code version](https://github.com/jdinhify/vscode-theme-gruvbox) 1.29.2 by JD, also MIT, with a
-shorter name, clearer inline messages and the colors of this extension; the palette is by Pavel Pertsev (morhetz). The header follows 42's own
-[vim plugin](https://github.com/42paris/42header), and its shortcut and languages follow
-[42 Header](https://github.com/kube/vscode-42header) by kube.
+MIT. See [LICENSE](LICENSE).
