@@ -23,5 +23,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.vsix' --output extension.vsix
+      # --before also fixes the dependencies of vsce, to the versions that existed on that day: move it with the version.
       - name: Publish it
-        run: npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath extension.vsix
+        run: npx --yes --before=2026-12-22 @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath extension.vsix
