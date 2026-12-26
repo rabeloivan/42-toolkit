@@ -171,7 +171,8 @@ three tools, and `toolkit42.lineCounter.ok`, `.near` and `.over`.
 
 ## Limits
 
-- It does not install norminette, flake8 or mypy: it uses the ones you have.
+- It does not install norminette, flake8 or mypy: it uses the ones you have. If only `uvx` is there, `uvx` downloads them
+  to its own cache.
 - It is tested on macOS and Linux only.
 - The line counter does not cover C++ files, where the 25-line limit does not apply.
 - On Linux, norminette cannot check a file larger than 128 KB: you see a warning instead.
