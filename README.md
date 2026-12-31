@@ -174,6 +174,8 @@ three tools, and `toolkit42.lineCounter.ok`, `.near` and `.over`.
 - It does not install norminette, flake8 or mypy: it uses the ones you have. If only `uvx` is there, `uvx` downloads them
   to its own cache.
 - It is tested on macOS and Linux only.
+- In a folder you do not trust, VS Code turns it off, because it runs the tools and reads the settings it finds in your
+  project.
 - The line counter does not cover C++ files, where the 25-line limit does not apply.
 - On Linux, norminette cannot check a file larger than 128 KB: you see a warning instead.
 - With `display` set to `underline`, flake8 and mypy errors can be underlined a few characters off when there are accents
