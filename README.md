@@ -206,7 +206,8 @@ code --extensionDevelopmentPath="$PWD"
 ```
 
 The logic that does not need VS Code is in its own files in [`src/`](src), such as `linter.js` and `header.js`, and is
-tested in [`test/`](test). `extension.js` and the files ending in `View.js` connect it to the editor.
+tested in [`test/`](test). `extension.js`, `toolSettings.js` and the files ending in
+`View.js` connect it to the editor.
 
 ## Help
 
