@@ -197,10 +197,12 @@ code --uninstall-extension ivanrabelo.42-toolkit
 
 ## Development
 
-It is plain JavaScript, with no dependencies and no build step. From a clone of the repository, run the tests, then open
-VS Code with your copy of the extension:
+It is plain JavaScript, with no build step. The extension has no dependencies: `npm install` only brings ESLint, which
+checks the code. From a clone of the repository, run the checks, then open VS Code with your copy of the extension:
 
 ```bash
+npm install
+npm run lint
 npm test
 code --extensionDevelopmentPath="$PWD"
 ```
