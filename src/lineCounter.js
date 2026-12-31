@@ -4,6 +4,50 @@ const LIMIT = 25;
 const NEAR = 20;
 const BAR_CELLS = 10;
 
+// The pieces of C code, tried in this order; a "#" starts a directive only when its line has no code before it.
+const DIRECTIVE = /#(?:\\\r?\n|[^\n])*/y;
+const PIECES = [
+    ["newline", /\n/y],
+    ["blank", /[^\S\n]+/y],
+    ["comment", /\/\/[^\n]*|\/\*[^]*?(?:\*\/|$)/y],
+    ["literal", /(["'])(?:\\[^]|(?!\1)[^\\\n])*(?:\1|\\$)?/y],
+    ["code", /\w+|[^]/y]
+];
+
+const YIELDED = new Set(["directive", "literal", "code"]);
+
+function matchPiece(text, at, lineHasCode) {
+    const pieces = lineHasCode ? PIECES : [["directive", DIRECTIVE], ...PIECES];
+    for (const [kind, pattern] of pieces) {
+        pattern.lastIndex = at;
+        const match = pattern.exec(text);
+        if (match) return { kind, value: match[0] };
+    }
+}
+
+/** Yield the directives, literals, words and other characters of the code, with the 0-based line where each starts. */
+function* readCode(text) {
+    let line = 0;
+    let lineHasCode = false;
+    for (let at = 0; at < text.length;) {
+        const { kind, value } = matchPiece(text, at, lineHasCode);
+        if (kind === "newline") lineHasCode = false;
+        if (kind === "literal" || kind === "code") lineHasCode = true;
+        if (YIELDED.has(kind)) yield { kind, value, line };
+        line += value.split("\n").length - 1;
+        at += value.length;
+    }
+}
+
+/** Return the brace depth after a directive: each branch of an #if starts at the depth of the #if. */
+function followDirective(directive, depth, conditions) {
+    const [, name] = /^#\s*(\w*)/.exec(directive);
+    if (name.startsWith("if")) conditions.push(depth);
+    else if (name.startsWith("el") && conditions.length) return conditions.at(-1);
+    else if (name === "endif") conditions.pop();
+    return depth;
+}
+
 /**
  * Return each function of a C file, with 0-based lines:
  * { openLine, closeLine, count }, where count is the lines between the braces.
@@ -12,67 +56,23 @@ function findFunctions(text) {
     const functions = [];
     const conditions = []; // brace depth at each open #if
     let depth = 0;
-    let line = 0;
-    let previous = ""; // last code character seen outside any brace
-    let current = null;
-    let lineHasCode = false;
+    let previous = ""; // last piece of code seen outside any brace
+    let openLine = null;
 
-    // Move to `end`, counting the lines crossed.
-    const skipTo = (from, end) => {
-        for (let i = from; i < end; i++) if (text[i] === "\n") line++;
-        return end;
-    };
-
-    for (let i = 0; i < text.length;) {
-        const char = text[i];
-
-        if (char === "\n") {
-            line++;
-            lineHasCode = false;
-            i++;
-        } else if (/\s/.test(char)) {
-            i++;
-        } else if (text.startsWith("//", i)) {
-            const end = text.indexOf("\n", i);
-            i = end < 0 ? text.length : end;
-        } else if (text.startsWith("/*", i)) {
-            const end = text.indexOf("*/", i + 2);
-            i = skipTo(i, end < 0 ? text.length : end + 2);
-        } else if (char === "#" && !lineHasCode) {
-            const directive = /^#(?:\\\r?\n|[^\n])*/.exec(text.slice(i))[0];
-            const name = /^#\s*(\w*)/.exec(directive)[1];
-            if (name.startsWith("if")) conditions.push(depth);
-            else if (name.startsWith("el") && conditions.length) depth = conditions.at(-1);
-            else if (name === "endif") conditions.pop();
-            i = skipTo(i, i + directive.length);
-        } else {
-            lineHasCode = true;
-
-            if (char === '"' || char === "'") {
-                let end = i + 1;
-                while (end < text.length && text[end] !== char && text[end] !== "\n") end += text[end] === "\\" ? 2 : 1;
-                i = skipTo(i, Math.min(text[end] === char ? end + 1 : end, text.length));
-                if (depth === 0) previous = char;
-                continue;
-            }
-
-            if (char === "{") {
-                if (depth === 0 && previous === ")") current = { openLine: line };
-                depth++;
-            } else if (char === "}") {
-                depth = Math.max(0, depth - 1);
-                if (depth === 0) {
-                    if (current) {
-                        const count = Math.max(0, line - current.openLine - 1);
-                        functions.push({ ...current, closeLine: line, count });
-                    }
-                    current = null;
-                    previous = char;
-                }
-            } else if (depth === 0) {
-                previous = char;
-            }
-            i++;
+    for (const { kind, value, line } of readCode(text)) {
+        if (kind === "directive") {
+            depth = followDirective(value, depth, conditions);
+        } else if (value === "{") {
+            if (depth === 0 && previous === ")") openLine = line;
+            depth++;
+        } else if (value === "}") {
+            depth = Math.max(0, depth - 1);
+            if (depth > 0) continue;
+            if (openLine !== null) functions.push({ openLine, closeLine: line, count: Math.max(0, line - openLine - 1) });
+            openLine = null;
+            previous = value;
+        } else if (depth === 0) {
+            previous = value;
         }
     }
     return functions;
